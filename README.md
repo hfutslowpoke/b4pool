@@ -3,7 +3,8 @@
 > 把多台 GitCode 910B4 Notebook 组织成一个可排队、可维护、可观测的共享资源池。
 > 自带 HTTPS 作业 API、Owner 隔离、零依赖看板和给 AI agent 的维护手册。
 >
-> 本目录是**独立仓库**：没有 submodule，不引用其他仓库，可单独创建 public repo。
+> 本目录是**独立仓库**：没有 submodule，不引用其他仓库。
+> GitHub：<https://github.com/hfutslowpoke/b4pool>
 
 ![B4Pool dashboard](docs/assets/dashboard.jpg)
 
@@ -223,21 +224,26 @@ b4pool/
   计划任务需要用户登录；自动维护不是“无限加卡”，容量受平台限制。
 - 路线图：历史趋势图、队列等待时间分布、维护事件时间线、只读维护者 Token。
 
-## 9. 独立发布
+## 9. GitHub
 
-本目录已经是独立 git 仓库，不依赖其他仓库。发布到 public GitHub：
+已发布为 public 仓库：
 
-```bash
-cd <REPO>
-git commit -m "Initial open-source B4Pool"
-gh repo create <GITHUB_OWNER>/b4pool --public --source=. --remote=origin --push
+```text
+https://github.com/hfutslowpoke/b4pool
 ```
 
-也可以先在 GitHub 网页创建空仓库，再：
+日常更新：
 
 ```bash
-git remote add origin https://github.com/<GITHUB_OWNER>/b4pool.git
-git push -u origin main
+git add -A
+git commit -m "describe your change"
+git push
+```
+
+如果你想另建一个镜像/分支仓库：
+
+```bash
+gh repo create <GITHUB_OWNER>/b4pool --public --source=. --remote=mirror --push
 ```
 
 发布前按 [`docs/RELEASE-CHECKLIST.md`](docs/RELEASE-CHECKLIST.md) 再检查一次
