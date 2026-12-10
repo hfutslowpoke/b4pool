@@ -52,6 +52,7 @@ python3 b4pool_http.py status
 ### Windows PowerShell
 
 ```powershell
+cd b4pool\client
 Copy-Item env.example.ps1 env.ps1
 notepad env.ps1
 . .\env.ps1
