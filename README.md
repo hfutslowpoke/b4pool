@@ -19,7 +19,8 @@
 
 ## 2. 组成
 
-文档按角色组织：维护者见 [`docs/README.md`](docs/README.md)，使用者直接看
+文档按角色组织：维护者见 [`docs/README.md`](docs/README.md)，使用者先看
+[`client/ONBOARDING.md`](client/ONBOARDING.md) 一页接入，再看
 [`docs/USER.md`](docs/USER.md)。路由、上传、执行和结果返回的细节见
 [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md)；入口不绑定 Tailscale，
 可选方案见 [`docs/NETWORK.md`](docs/NETWORK.md)，完整配置 runbook 见

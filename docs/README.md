@@ -27,6 +27,7 @@ Agent 维护者先读仓库根目录 [`AGENTS.md`](../AGENTS.md)。
 
 | 文档 | 用途 |
 |---|---|
+| [`../client/ONBOARDING.md`](../client/ONBOARDING.md) | 一页接入：配置、smoke、提交、取回 |
 | [`USER.md`](USER.md) | 拿 Token、准备 staging、提交/取回 |
 | [`POOL-ACCESS.md`](POOL-ACCESS.md) | HTTPS API / SSH 入口 |
 | [`NETWORK.md`](NETWORK.md) | 入口怎么选、证书和反向代理 |

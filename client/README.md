@@ -1,7 +1,8 @@
 # 池使用者接入
 
 > 你只需要一个 Owner Token、Python 3.10+ 和这个目录。客户端只用标准库，
-> 不需要 `pip install`。池的部署/维护在
+> 不需要 `pip install`。只想快速接入看
+> [`ONBOARDING.md`](ONBOARDING.md)；池的部署/维护在
 > [`../docs/MAINTAINER.md`](../docs/MAINTAINER.md)。
 
 ## 1. 拿到什么
