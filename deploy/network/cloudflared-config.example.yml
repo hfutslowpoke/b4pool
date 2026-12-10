@@ -1,0 +1,13 @@
+# Cloudflare Tunnel config example.
+# Install to /etc/cloudflared/config.yml and replace the UUID/domain.
+#
+#   cloudflared tunnel create b4pool
+#   sudo cp ~/.cloudflared/<UUID>.json /etc/cloudflared/
+#   sudo cloudflared service install
+#   sudo systemctl enable --now cloudflared
+tunnel: <TUNNEL_UUID>
+credentials-file: /etc/cloudflared/<TUNNEL_UUID>.json
+ingress:
+  - hostname: pool.example.com
+    service: http://127.0.0.1:8790
+  - service: http_status:404

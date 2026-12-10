@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/b4pool/public-status.schema.json",
+  "title": "B4Pool public status",
+  "description": "Aggregate-only status for the public dashboard. Must not contain owners, job IDs, notebook IDs, board IDs, cookies or tokens.",
+  "type": "object",
+  "required": ["schema", "generated_at", "privacy", "pool", "eta", "slots", "queue", "active", "by_phase"],
+  "properties": {
+    "schema": { "const": "b4pool.public-status.v1" },
+    "generated_at": { "type": "number" },
+    "updated_at": { "type": "number" },
+    "age_sec": { "type": "number", "minimum": 0 },
+    "stale": { "type": "boolean" },
+    "privacy": {
+      "type": "object",
+      "required": ["mode", "identities", "owners", "job_ids", "boards"],
+      "properties": {
+        "mode": { "const": "aggregate" },
+        "identities": { "const": "hashed" },
+        "owners": { "const": false },
+        "job_ids": { "const": false },
+        "boards": { "const": false }
+      },
+      "additionalProperties": false
+    },
+    "pool": {
+      "type": "object",
+      "required": ["state", "slots_total", "slots_online", "queue_total", "active_npu"],
+      "properties": {
+        "state": { "enum": ["online", "degraded", "empty"] },
+        "slots_total": { "type": "integer", "minimum": 0 },
+        "slots_online": { "type": "integer", "minimum": 0 },
+        "slots_draining": { "type": "integer", "minimum": 0 },
+        "slots_offline": { "type": "integer", "minimum": 0 },
+        "slots_invalid": { "type": "integer", "minimum": 0 },
+        "slots_busy": { "type": "integer", "minimum": 0 },
+        "slots_accepting": { "type": "integer", "minimum": 0 },
+        "jobs_total": { "type": "integer", "minimum": 0 },
+        "jobs_active": { "type": "integer", "minimum": 0 },
+        "queue_total": { "type": "integer", "minimum": 0 },
+        "active_npu": { "type": "integer", "minimum": 0 },
+        "upstream_jobs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "eta": {
+      "type": "object",
+      "required": ["next_start_sec", "queue_clear_sec", "guard_sec", "transfer_sec", "confidence"],
+      "properties": {
+        "next_start_sec": { "type": ["number", "null"], "minimum": 0 },
+        "queue_clear_sec": { "type": ["number", "null"], "minimum": 0 },
+        "guard_sec": { "type": "integer", "minimum": 0 },
+        "transfer_sec": { "type": "integer", "minimum": 0 },
+        "confidence": { "const": "estimate" }
+      }
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "state", "npu_busy", "accepting"],
+        "properties": {
+          "id": { "type": "string" },
+          "state": { "type": "string" },
+          "expires_at": { "type": ["number", "null"] },
+          "expires_in_sec": { "type": ["integer", "null"], "minimum": 0 },
+          "npu_busy": { "type": "boolean" },
+          "upstream_jobs": { "type": "integer", "minimum": 0 },
+          "backlog_sec": { "type": "integer", "minimum": 0 },
+          "accepting": { "type": "boolean" }
+        }
+      }
+    },
+    "queue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ref", "phase", "position", "wait_sec"],
+        "properties": {
+          "ref": { "type": "string", "pattern": "^job-[0-9a-f]{10}$" },
+          "phase": { "const": "queued" },
+          "position": { "type": "integer", "minimum": 1 },
+          "queued_at": { "type": "number" },
+          "wait_sec": { "type": "integer", "minimum": 0 },
+          "build_budget_sec": { "type": "integer", "minimum": 0 },
+          "npu_budget_sec": { "type": "integer", "minimum": 0 },
+          "eta_sec": { "type": ["integer", "null"], "minimum": 0 },
+          "eta_start_at": { "type": ["number", "null"] },
+          "finish_sec": { "type": ["integer", "null"], "minimum": 0 },
+          "slot": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "active": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ref", "phase"],
+        "properties": {
+          "ref": { "type": "string", "pattern": "^job-[0-9a-f]{10}$" },
+          "phase": { "enum": ["upload", "build", "ready", "npu", "verify", "collect"] },
+          "slot": { "type": ["string", "null"] },
+          "npu_budget_sec": { "type": "integer", "minimum": 0 },
+          "npu_elapsed_sec": { "type": ["integer", "null"], "minimum": 0 },
+          "npu_remaining_sec": { "type": ["integer", "null"], "minimum": 0 }
+        }
+      }
+    },
+    "by_phase": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}

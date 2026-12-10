@@ -1,0 +1,17 @@
+[Unit]
+Description=910B4 shared Notebook pool
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=b4pool
+Group=b4pool
+EnvironmentFile=-/home/b4pool/.config/b4pool/default/service.env
+ExecStart=/home/b4pool/.config/b4pool/default/.venv/bin/python /home/b4pool/.local/share/910b4-pool/kit/pool/b4pool.py --config /home/b4pool/.config/b4pool/default/pool.json serve
+Restart=always
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

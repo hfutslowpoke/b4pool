@@ -1,0 +1,4 @@
+owner=<owner>
+token=<OWNER_TOKEN>
+expires=<YYYY-MM-DDTHH:MM:SS+08:00>
+api=https://<your-pool-host>/pool

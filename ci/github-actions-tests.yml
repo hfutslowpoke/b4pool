@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Run public API and UI tests
+        run: python -m unittest discover -s tests -v
+      - name: Check helper script syntax
+        run: |
+          python -m compileall -q api ops/wsl kit/personal
+          node --check kit/personal/inspect.cjs
+          node --check ui/assets/app.js
+          bash -n kit/personal/renew_personal.sh
+          bash -n deploy/refresh-all.sh
+          bash -n deploy/network/gen-selfsigned.sh
+          bash -n deploy/network/check-entry.sh
+      - name: Check for obvious credential patterns
+        run: |
+          if grep -RInE 'b4p_[A-Za-z0-9_-]{20,}|GITCODE_(ACCESS|REFRESH)_TOKEN=[A-Za-z0-9._-]{20,}|HWWAFSESID=[A-Za-z0-9%._-]{20,}|BEGIN .*PRIVATE KEY' \
+            --include='*.py' --include='*.json' --include='*.sh' --include='*.ps1' --include='*.js' --include='*.cjs' \
+            --exclude-dir=.git --exclude-dir=__pycache__ .; then
+            echo "Possible credential detected" >&2
+            exit 1
+          fi

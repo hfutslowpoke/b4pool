@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "pool-ops": {
+      "description": "Autonomous 910B4 pool maintenance. Operates only under ops/ and denies destructive shell commands.",
+      "mode": "primary",
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "edit", "resource": "ops/*", "effect": "allow" },
+        { "action": "question", "resource": "*", "effect": "deny" },
+        { "action": "subagent", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "git push *", "effect": "deny" },
+        { "action": "shell", "resource": "git reset --hard *", "effect": "deny" },
+        { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+        { "action": "shell", "resource": "Remove-Item * -Recurse *", "effect": "deny" },
+        { "action": "shell", "resource": "shutdown *", "effect": "deny" },
+        { "action": "shell", "resource": "Restart-Computer *", "effect": "deny" },
+        { "action": "shell", "resource": "Stop-Computer *", "effect": "deny" },
+        { "action": "shell", "resource": "wsl --unregister *", "effect": "deny" }
+      ]
+    }
+  }
+}

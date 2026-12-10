@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh GitCode tokens for the 910B4 pool
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=b4pool
+Environment=GITCODE_ACCOUNT_DIR=/home/b4pool/.config/b4pool/default/accounts
+ExecStart=/home/b4pool/.local/share/910b4-pool/deploy/refresh-all.sh

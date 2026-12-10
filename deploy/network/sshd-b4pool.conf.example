@@ -1,0 +1,17 @@
+# Copy to /etc/ssh/sshd_config.d/60-b4pool.conf.
+# Check and reload:
+#   sudo sshd -t
+#   sudo systemctl reload ssh
+#
+# If other administrators also need SSH, remove or widen AllowUsers.
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+AllowUsers b4pool
+AllowTcpForwarding no
+X11Forwarding no
+PermitTTY no
+
+# Optional: listen on a non-standard port.
+# Port 2222

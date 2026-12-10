@@ -1,0 +1,12 @@
+# Public HTTPS: automatic Let's Encrypt certificate.
+pool.example.com {
+	encode gzip
+	reverse_proxy 127.0.0.1:8790
+}
+
+# LAN-only alternative: Caddy internal CA.
+# Distribute Caddy's root certificate and use client --ca-file.
+# https://pool.lan {
+# 	tls internal
+# 	reverse_proxy 127.0.0.1:8790
+# }

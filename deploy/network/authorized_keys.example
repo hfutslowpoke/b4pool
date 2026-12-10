@@ -1,0 +1,9 @@
+# /home/b4pool/.ssh/authorized_keys
+#
+# One line per user.  Replace the public key and owner.
+# The forced command makes the connection a pool protocol request; it does not
+# open a shell.
+#
+# Install kit at /home/b4pool/.local/share/910b4-pool and config at
+# /home/b4pool/.config/b4pool/default for these exact paths.
+restrict,command="/home/b4pool/.local/share/910b4-pool/kit/pool/b4pool.py --config /home/b4pool/.config/b4pool/default/pool.json request alice" ssh-ed25519 AAAA... alice

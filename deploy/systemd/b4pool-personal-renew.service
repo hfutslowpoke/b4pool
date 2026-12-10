@@ -1,0 +1,17 @@
+[Unit]
+Description=Renew due GitCode personal Notebook slots
+After=network-online.target b4pool-coordinator.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=b4pool
+Group=b4pool
+WorkingDirectory=/home/b4pool/.local/share/910b4-pool/kit/personal
+Environment=B4POOL_DIR=/home/b4pool/.config/b4pool/default
+Environment=B4_PLAYWRIGHT_MODULE=playwright
+# If node is installed with nvm, add its bin directory here.
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/b4pool/.config/b4pool/default/.venv/bin/python /home/b4pool/.local/share/910b4-pool/kit/personal/renew_due.py --apply --threshold 60 --max 2
+Nice=10
+TimeoutStartSec=3600

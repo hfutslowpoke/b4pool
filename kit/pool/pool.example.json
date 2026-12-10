@@ -1,0 +1,21 @@
+{
+  "state_dir": "~/.local/state/b4pool-example",
+  "account_dir": "~/.config/b4pool-example/accounts",
+  "slots": {
+    "b4-a": {
+      "env": "~/.config/b4pool-example/notebooks/a-long.json",
+      "account": "replace-with-first-gitcode-account",
+      "drain": true
+    },
+    "b4-a-online": {
+      "env": "~/.config/b4pool-example/notebooks/a-short.json",
+      "account": "replace-with-first-gitcode-account",
+      "drain": true
+    },
+    "b4-b": {
+      "env": "~/.config/b4pool-example/notebooks/b-long.json",
+      "account": "replace-with-second-gitcode-account",
+      "drain": true
+    }
+  }
+}

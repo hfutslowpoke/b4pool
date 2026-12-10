@@ -1,0 +1,21 @@
+[Unit]
+Description=910B4 pool HTTPS job API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=b4pool
+Group=b4pool
+WorkingDirectory=/home/b4pool/.local/share/910b4-pool/api
+Environment=B4POOL_UI_DIR=/home/b4pool/.local/share/910b4-pool/ui
+# For direct TLS, append:
+#   --tls-cert /etc/b4pool/fullchain.pem --tls-key /etc/b4pool/privkey.pem
+# and change --bind to 0.0.0.0 only behind a firewall.
+ExecStart=/home/b4pool/.config/b4pool/default/.venv/bin/python /home/b4pool/.local/share/910b4-pool/api/b4pool_api.py serve --config /home/b4pool/.config/b4pool/default/pool.json --bind 127.0.0.1 --port 8790
+Restart=always
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

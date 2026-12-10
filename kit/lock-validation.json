@@ -1,0 +1,9 @@
+{
+  "device": "910B4",
+  "same_notebook": true,
+  "two_npu_jobs_succeeded": true,
+  "second_wait_seconds": 29.229,
+  "gap_between_npu_jobs_seconds": 0.052,
+  "cpu_build_overlapped_first_npu": true,
+  "job_states_and_logs_pulled": true
+}

@@ -1,0 +1,59 @@
+# Credentials - never commit
+client/env.ps1
+client/env.sh
+client/token.txt
+*.cookies
+*.oauth
+*.refresh
+api-tokens.json
+api-audit.log
+accounts.json
+pool.env
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Runtime state and build outputs
+artifacts/
+build-npu/
+build-cpu/
+build/
+*.tar.gz
+*.bin
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+slots-status.json
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+demo-status.local.json
+
+# Ops runtime (keep the directories)
+ops/logs/*
+!ops/logs/.gitkeep
+ops/state/*
+!ops/state/.gitkeep
+
+# Node / Playwright (B 路续租，可选)
+node_modules/
+kit/personal/node_modules/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Client example is tracked; real env/token are not.
+!client/env.example.ps1
+!client/env.example.sh
+!client/token.example.txt
