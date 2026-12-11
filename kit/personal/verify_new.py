@@ -43,10 +43,29 @@ config = json.loads((pool/"pool.json").read_text())
 old = config["slots"][slot_name]
 previous = json.loads(Path(old["env"]).expanduser().read_text())
 cst = timezone(timedelta(hours=8))
-created = datetime.fromisoformat(provider["start_time"]).replace(tzinfo=cst)
-expires = datetime.fromisoformat(provider["expire_time"]).replace(tzinfo=cst)
-prior_created = datetime.fromisoformat(previous["created_at"]).astimezone(cst)
-request_at = datetime.fromisoformat(starts[0]["time"])
+
+
+def parse_iso(value: str) -> datetime:
+    """Parse ISO timestamps from both Python and the GitCode web UI.
+
+    Python 3.10's ``fromisoformat`` does not accept a trailing ``Z``; the
+    GitCode UI returns that form in its request log.
+    """
+    return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+
+
+created = parse_iso(provider["start_time"])
+expires = parse_iso(provider["expire_time"])
+if created.tzinfo is None:
+    created = created.replace(tzinfo=cst)
+else:
+    created = created.astimezone(cst)
+if expires.tzinfo is None:
+    expires = expires.replace(tzinfo=cst)
+else:
+    expires = expires.astimezone(cst)
+prior_created = parse_iso(previous["created_at"]).astimezone(cst)
+request_at = parse_iso(starts[0]["time"]).astimezone(cst)
 lease = expires-created
 if lease not in (timedelta(hours=2), timedelta(hours=5)):
     raise ValueError("Provider lease differs from the known personal Notebook durations.")

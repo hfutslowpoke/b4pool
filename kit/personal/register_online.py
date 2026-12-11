@@ -74,7 +74,9 @@ def plan(config, path, incoming, opened, allow_provisional):
         if not file.exists():
             continue
         row = load(file)
-        if row['account'] in accounts and not row.get('physical_device_id'):
+        if (row['account'] in accounts
+                and not row.get('physical_device_id')
+                and not row.get('stopped_at')):
             if not allow_provisional:
                 raise ValueError(f'{name} needs an existing board ID or --provisional-long-id')
             row['physical_device_id'] = 'provisional-long-' + row['notebook_id']
@@ -111,7 +113,8 @@ def main():
     path = args.config.expanduser().resolve()
     original = path.read_bytes()
     config = json.loads(original)
-    incoming = Path(__file__).resolve().parent/'notebooks'
+    stage = Path(os.environ.get("B4_PERSONAL_STAGE", Path(__file__).resolve().parent))
+    incoming = stage / "notebooks"
     opened = set(args.open)
     files, changed, new_slots = plan(config, path, incoming, opened, args.provisional_long_id)
     verify(args.kit.expanduser().resolve(), config, files, changed)

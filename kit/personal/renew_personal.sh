@@ -42,6 +42,10 @@ export PYTHONPATH="$kit/pool:$kit"
 export B4POOL_DIR="$pool"
 export B4_PLAYWRIGHT_MODULE="${B4_PLAYWRIGHT_MODULE:-playwright}"
 
+# Resolve node_modules from kit/personal even when the caller's cwd is the
+# repository root (renew_due.py is commonly invoked there).
+cd "$tools_dir"
+
 # Fail before touching the pool if Playwright cannot launch Chromium.
 node -e 'require(process.env.B4_PLAYWRIGHT_MODULE).chromium.launch({timeout:10000,args:["--no-proxy-server"]}).then(browser=>browser.close()).catch(error=>{console.error(error.message.split("\n")[0]);process.exitCode=1;});'
 
