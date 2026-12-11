@@ -12,6 +12,8 @@ Environment=B4POOL_DIR=/home/b4pool/.config/b4pool/default
 Environment=B4_PLAYWRIGHT_MODULE=playwright
 # If node is installed with nvm, add its bin directory here.
 Environment=PATH=/usr/local/bin:/usr/bin:/bin
-ExecStart=/home/b4pool/.config/b4pool/default/.venv/bin/python /home/b4pool/.local/share/910b4-pool/kit/personal/renew_due.py --apply --threshold 60 --max 2
+# Keep this at least as large as the number of personal slots, otherwise
+# several 2h leases can expire before the next 30-minute timer tick.
+ExecStart=/home/b4pool/.config/b4pool/default/.venv/bin/python /home/b4pool/.local/share/910b4-pool/kit/personal/renew_due.py --apply --threshold 60 --max 7
 Nice=10
 TimeoutStartSec=3600

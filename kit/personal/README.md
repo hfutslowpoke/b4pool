@@ -156,8 +156,9 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now b4pool-personal-renew.timer
 ```
 
-默认每 30 分钟运行 `renew_due.py --apply --threshold 60 --max 2`。启用前先在池用户
-下手工跑一次 `--dry-run`，确认它能读到 `pool.json` 和 Playwright。
+默认每 30 分钟运行 `renew_due.py --apply --threshold 60 --max 7`。`--max`
+应不小于 personal 槽位数量，否则多个 2h 租约可能在下一次定时器触发前过期。
+启用前先在池用户下手工跑一次 `--dry-run`，确认它能读到 `pool.json` 和 Playwright。
 
 Windows 计划任务也可以直接调用同一个脚本；不要求使用 systemd。
 
