@@ -1,11 +1,41 @@
-# GitCode 登录与 Cookie 导入（给 Agent 的教程）
+# 如何使用 Cookie 登录 GitCode（B4Pool）
 
 > 结论先说：**Agent 不应该用账号密码登录 GitCode**。
 > 正确做法是：人工在浏览器登录一次，导出 Cookie；Agent 只负责把 Cookie
 > 导入池主机并验证。密码、短信验证码、扫码和二次验证都不要交给 Agent。
+>
+> 本文是公开文档，**不能写真实 Cookie**。真实 Cookie 只放在池主机的
+> `accounts/` 目录，权限 `0600`，不进入 Git、聊天、Issue 或截图。
 
 本文适用于 A 路 `create_env.py` / `probe_notebook.py` 和 B 路
 `kit/personal/renew_personal.sh` 的账号维护。
+
+## 0. 最短路径（只使用 Cookie）
+
+如果只想尽快让一个账号恢复登录，按这 5 步做：
+
+```text
+1. 账号本人在浏览器登录 https://gitcode.com/
+2. DevTools → Application → Cookies → https://gitcode.com
+3. 导出完整 Cookie 为 NAME=VALUE 行，保存为 <ACCOUNT>.cookies
+4. 在池主机用 install-cookies.py 导入 accounts/，权限 0600
+5. 用 inspect.cjs --page 或 probe_notebook.py 验证不是“登录”页
+```
+
+Cookie 文件模板（**值必须是真实值，本文只放占位符**）：
+
+```text
+GITCODE_ACCESS_TOKEN=<access-token>
+GITCODE_REFRESH_TOKEN=<refresh-token>
+HWWAFSESID=<waf-session-id>
+HWWAFSESTIME=<waf-session-time>
+```
+
+注意：
+
+- 不要只复制 `GITCODE_ACCESS_TOKEN`；B 路网页还需要 `HWWAFSESID` 等会话 Cookie；
+- 不要给值加引号，不要写成 JSON，不要带 `Cookie:` 前缀；
+- 旧 Cookie 可能已经退出登录；页面显示“登录”时必须重新导出，不能复用旧文件。
 
 ## 1. 三种凭据分别是什么
 
@@ -267,7 +297,17 @@ inspect.cjs --page 能看到 Notebook 页面
 - 泄露后立即在 GitCode 退出登录/改密码，并重新导出；
 - 定期轮换；不要把旧 Cookie 留在 `/tmp`、桌面或共享目录。
 
-## 8. 最短检查清单
+## 8. 为什么本文不附真实 Cookie
+
+- 公开文档会被所有人看到；Cookie 等于账号接管凭据；
+- 旧 Cookie 可能已经退出登录，附上也不能用；
+- 真实 Cookie 只应存在于池主机 `accounts/`，权限 `0600`；
+- 需要更新时，由账号本人在本机重新登录并导出，不要发给 Agent 或聊天。
+
+如果你只是想让 Agent 会用，给它本文和 `accounts/` 路径即可；不要把真实值
+写进提示词。
+
+## 9. 最短检查清单
 
 ```text
 [ ] 人工已在浏览器登录 GitCode
