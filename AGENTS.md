@@ -12,6 +12,7 @@
 | 轮换到期槽位 | `ops/wsl/rotate_slot.py` | `docs/OPERATIONS.md` |
 | 加一张卡 | `ops/wsl/add_card.py` | 90 分钟冷却，先查重 |
 | B 路 personal 续租 | `kit/personal/renew_due.py` | 先 `--dry-run`，需要 Node/Playwright |
+| 账号登录/Cookie 失效 | `docs/GITCODE-LOGIN.md` | 人工导出，Agent 导入；不要用密码登录 |
 | 配网络入口 | `docs/NETWORK-RUNBOOK.md` | 先确认本机 `healthz` |
 | 改 API/UI | `api/`、`ui/` | `tests/` + 本地预览 |
 | 排错 | `docs/TROUBLESHOOTING.md` | 保留日志，不删证据 |

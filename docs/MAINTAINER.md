@@ -22,6 +22,9 @@
 | 自动维护 | `ops/` | 30 分钟轮换/续租/加卡/诊断 |
 | B 路续租 | `kit/personal/` | personal `/online-action/` 槽位 |
 
+账号登录、Cookie 导出和 Agent 导入流程见
+[`GITCODE-LOGIN.md`](GITCODE-LOGIN.md)。不要用账号密码做自动化登录。
+
 ## 2. 日常检查
 
 ```bash

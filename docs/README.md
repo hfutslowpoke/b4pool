@@ -14,6 +14,7 @@
 | [`NETWORK.md`](NETWORK.md) | 入口方案：Tailscale/Caddy/Nginx/Cloudflare/局域网/SSH |
 | [`NETWORK-RUNBOOK.md`](NETWORK-RUNBOOK.md) | 逐方案安装、DNS、防火墙、验收、排错 |
 | [`SECURITY.md`](SECURITY.md) | 凭证、权限、公开边界 |
+| [`GITCODE-LOGIN.md`](GITCODE-LOGIN.md) | 人工登录、Cookie 导出、Agent 导入与验证 |
 | [`TAILSCALE-CLIENT.md`](TAILSCALE-CLIENT.md) | Tailscale 固定入口（可选） |
 | [`TAILSCALE-RECOVERY.md`](TAILSCALE-RECOVERY.md) | Tailscale 入口故障恢复（可选） |
 | [`../kit/personal/README.md`](../kit/personal/README.md) | B 路 personal 续租（可选） |

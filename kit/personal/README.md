@@ -31,6 +31,9 @@ npx playwright install chromium
 <B4POOL_DIR>/accounts/<account>.cookies
 ```
 
+Cookie 怎么登录、怎么导出、Agent 怎么导入和验证，见
+[`../../docs/GITCODE-LOGIN.md`](../../docs/GITCODE-LOGIN.md)。
+
 - 该槽位已经在 `pool.json` 里，且 descriptor 有真实 `physical_device_id`。
 
 ## 2. 续租一个槽位
