@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-11 — onboarding and personal renewal fixes
+
+### Added
+
+- `client/ONBOARDING.md`：一页接入文档，覆盖 Token 配置、看板、smoke、staging、
+  SSH、限制和排错。
+
+### Fixed
+
+- B 路续租兼容 GitCode 返回的 `Z` 结尾 ISO 时间（Python 3.10）。
+- `register_online.py` 从 `B4_PERSONAL_STAGE/notebooks` 读取新 descriptor。
+- `renew_personal.sh` 从 `kit/personal/` 解析 Playwright，避免从仓库根目录运行时
+  找不到 `node_modules`。
+- 跳过已停止的同账号槽位，不再要求为它们补临时板号。
+
 ## 2026-12-10 — public dashboard and open-source packaging
 
 ### Added
