@@ -25,6 +25,16 @@ npm install
 npx playwright install chromium
 ```
 
+- 如果池主机只能通过本地反向代理访问 `gitcode.com`（WSL 直连超时），
+  给 B 路 Chromium 设置代理开关：
+
+```bash
+export B4_CHROMIUM_PROXY=http://127.0.0.1:17897
+```
+
+  用 systemd 运行时，把同一行加成 `Environment=`。不设置时仍保持原来的
+  `--no-proxy-server` 直连行为。
+
 - 该账号的 Cookie 已在：
 
 ```text

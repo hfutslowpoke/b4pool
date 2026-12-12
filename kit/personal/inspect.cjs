@@ -67,8 +67,12 @@ print(json.dumps({'expires':expires,'provider':descriptor.get('provider_notebook
 }
 
 (async () => {
+  // Some pool hosts can only reach GitCode through the local reverse proxy.
+  // Leave the default unchanged (direct), but allow opting in explicitly.
+  const proxy = process.env.B4_CHROMIUM_PROXY || '';
+  const launchArgs = proxy ? [`--proxy-server=${proxy}`] : ['--no-proxy-server'];
   const browser = await chromium.launch({
-    args: ['--no-proxy-server'],
+    args: launchArgs,
     executablePath: process.env.B4_BROWSER_PATH || undefined,
     headless: process.env.B4_HEADLESS !== '0',
   });
