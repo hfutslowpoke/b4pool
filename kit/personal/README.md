@@ -25,15 +25,20 @@ npm install
 npx playwright install chromium
 ```
 
-- 如果池主机只能通过本地反向代理访问 `gitcode.com`（WSL 直连超时），
-  给 B 路 Chromium 设置代理开关：
+- 如果池主机只能通过本地反向代理访问 GitCode（WSL 直连超时），
+  给 B 路设置统一代理：
 
 ```bash
-export B4_CHROMIUM_PROXY=http://127.0.0.1:17897
+export B4_GITCODE_PROXY=http://127.0.0.1:17897
 ```
 
-  用 systemd 运行时，把同一行加成 `Environment=`。不设置时仍保持原来的
-  `--no-proxy-server` 直连行为。
+  它会同时用于 Playwright Chromium、`verify_new.py` 和 `b4ctl` 的
+  `requests`。只控制浏览器时也可以用 `B4_CHROMIUM_PROXY`。
+  用 systemd 运行时，把同一行加成 `Environment=`。不设置时保持原来的
+  直连行为。
+
+  协调器的健康检查也需要同样的代理：在本机 `service.env` 里设置
+  `GITCODE_NO_PROXY=0`，并把 `HTTPS_PROXY` / `HTTP_PROXY` 指向该代理。
 
 - 该账号的 Cookie 已在：
 

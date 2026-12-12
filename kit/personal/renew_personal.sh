@@ -35,9 +35,20 @@ stage="${B4_PERSONAL_STAGE:-$(mktemp -d "$pool/renew-${slot}.XXXXXX")}"
 }
 
 export B4_PERSONAL_SLOT="$slot" B4_PERSONAL_STAGE="$stage"
-export GITCODE_ACCOUNT_DIR="$pool/accounts" GITCODE_NO_PROXY=1
-export NO_PROXY="${NO_PROXY:+$NO_PROXY,}aihub-run.gitcode.com,gitcode.com"
-export no_proxy="${no_proxy:+$no_proxy,}aihub-run.gitcode.com,gitcode.com"
+export GITCODE_ACCOUNT_DIR="$pool/accounts"
+if [[ -n "${B4_GITCODE_PROXY:-}" ]]; then
+    # Route both Playwright and Python (requests/urllib3) through the same
+    # local reverse proxy.  Needed on hosts where WSL cannot reach GitCode
+    # directly.
+    export GITCODE_NO_PROXY=0
+    export HTTPS_PROXY="$B4_GITCODE_PROXY" HTTP_PROXY="$B4_GITCODE_PROXY"
+    export B4_CHROMIUM_PROXY="${B4_CHROMIUM_PROXY:-$B4_GITCODE_PROXY}"
+    unset NO_PROXY no_proxy
+else
+    export GITCODE_NO_PROXY=1
+    export NO_PROXY="${NO_PROXY:+$NO_PROXY,}aihub-run.gitcode.com,gitcode.com"
+    export no_proxy="${no_proxy:+$no_proxy,}aihub-run.gitcode.com,gitcode.com"
+fi
 export PYTHONPATH="$kit/pool:$kit"
 export B4POOL_DIR="$pool"
 export B4_PLAYWRIGHT_MODULE="${B4_PLAYWRIGHT_MODULE:-playwright}"
